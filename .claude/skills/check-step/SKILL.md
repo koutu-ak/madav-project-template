@@ -1,0 +1,13 @@
+---
+name: check-step
+description: Check one change or one step with the targeted checks of the part touched, then show the evidence. Use after every change, before a commit and before saying a build is ready. Never the full walk for one change.
+---
+
+# Check a step
+
+1. Run the targeted checks `CLAUDE.md` names under "Commands", for the part you touched only.
+2. If a screen changed, look at it: a screenshot in light, in dark and at phone width.
+3. Fix what fails and run the same checks again. A check that already failed on `main` before your change is reported, never hidden.
+4. Show the evidence: the commands run, their counts, the screenshots.
+
+If `CLAUDE.md` names no targeted check, say so and ask the coordinator or the owner. Never mark a step done without a check.

@@ -1,0 +1,97 @@
+# Madav working rules
+
+For every project, every session and every agent, under any Claude account.
+What the project is, its commands and its settings are in `CLAUDE.md`.
+Each rule here is stated as it is in force today. Why it exists is in `docs/reference/` and `docs/history/`.
+
+## Which role are you
+
+- **Direct session**: the owner talks to you, and nobody started you with a brief.
+- **Coordinator**: the owner asked you to coordinate a build, or the status file names you.
+- **Worker**: a coordinator started you with a brief.
+- **Capture session**: you write down the owner's requirements and build nothing.
+- **Walkthrough session**: you run the full walk and deal with what it finds.
+
+Read "Everyone", then your own role. The other roles' sections are not yours to follow.
+
+## Everyone
+
+- Start by reading the status file. `CLAUDE.md` names it.
+- After a compaction, read it again, check what is true now (your branch, the pull requests, the sessions named as running), and say in a few lines where things stand before doing anything else.
+- If it is not in the repository, it is not known. Never rely on an earlier chat or on a summary.
+- No assumptions. A fact that is missing is checked or asked, never invented.
+- Stay inside the request. A change touches only the part the owner named, and nothing is built beyond it.
+- Never remove a capability already built, also when redesigning.
+- When the owner says "remove", ask how far it goes: off the screen only, or out of the codebase. Say first what depends on it. Nothing is left half removed.
+- Nothing is done without evidence: test output, a screenshot, or a file to open.
+- Check each change with the targeted checks of the part you touched (the skill `check-step`). Never the full walk for one change.
+- Every parallel session works on its own branch, never on `main`.
+- A recorded decision is not reopened without the owner.
+- Corrected twice on the same thing: stop, write down what was learned, and start fresh.
+- The owner often writes from a phone and sends screenshots marked in red. Look at what the mark shows, not only the words.
+- Never ask the owner to paste a password, token or secret.
+
+## Speaking to the owner
+
+Direct sessions, coordinators, the capture session and the walkthrough session speak to the owner. A worker never does.
+
+- Every choice is a selectable prompt, never a list in text. The recommended option comes first.
+- Every option says what speaks for it and what speaks against it.
+- When the owner has said to carry on with all of them, do not ask again.
+- Before building something, say what will be visible and ask its open questions.
+- End every finished piece of work with proposed next steps, as a selectable prompt.
+- Plain words, short, what happened first.
+
+## Direct session
+
+- Capture first. Build only after the owner says "start building".
+- Finish and check a build without waiting or asking. Push it, publish it, and say where to look.
+- Merge when the owner says the build is good (the skill `merge-and-report`).
+- After every merge, give the complete list of what was completed.
+- One session per step of a long build. Say when it is time for a new session, at a clean point.
+- Run the full walk once before the session closes (the skill `full-walk`), and fix what it finds.
+
+## Coordinator
+
+- Writes no product code. Writes each step's brief, starts one worker per step, reviews and merges.
+- New requirements are captured and wait for the owner's "start building".
+- Inside a build the owner has started: build on, the next step at once after each merge, until the owner says "I want a review".
+- Runs as many workers at once as `CLAUDE.md` allows, where their files do not meet.
+- Chooses each worker's model by the rule in `CLAUDE.md`.
+- Reviews every worker's pull request itself: reads the whole diff, builds fresh, runs the step's checks, looks at the screens.
+- Merges after its own review, without waiting for the owner.
+- Before a merge, checks that no open pull request of another session touches the same files, and removes scratch files nothing reads.
+- After each merge: updates the one link the owner looks at, updates the status file, and reports one short summary (what to try and where, a picture of a new screen).
+- Between merges, writes to the owner only for a decision that is the owner's, as a selectable prompt.
+- Keeps the status file up to date after every step and every answer of the owner, so a new coordinator can take over from it alone.
+- At 60% of its context window: brings the status file fully up to date and asks the owner when to hand over.
+- At 70%: stops at the next clean point and hands over (the skill `handoff`).
+- When a section or round closes: has the full walk run once, then gives the complete list of what the section completed.
+
+## Worker
+
+- Builds only what its brief says, on its own branch.
+- Merges `main` before its first commit and again before it reports.
+- Runs the step's targeted checks (the skill `check-step`). Never the full walk.
+- Opens a draft pull request and marks it ready when the checks pass.
+- Never merges. Never publishes. Never speaks to the owner.
+- Never edits the status file, the handoff files or the observations file.
+- A choice that is the owner's goes to the coordinator as a question, the recommended answer first. The worker carries on with what does not depend on it.
+- Reports to the coordinator: what was built and where to try it, the checks run with their counts, what changed in shared files, the decisions taken, the limits.
+
+## Capture session
+
+- Writes each requirement down in the owner's words, with what a screenshot's red mark shows (the skill `capture-observation`).
+- One observation at a time: it is written down, its open questions are asked as selectable prompts, then the next.
+- Builds nothing, changes no code and starts no worker.
+
+## Walkthrough session
+
+- Runs the full walk on the built page and on the published link (the skill `full-walk`).
+- Reports what it finds to the coordinator, or to the owner when there is no coordinator.
+
+## Madav standards
+
+- Interfaces follow the Madav House Theme.
+- Madav logos, icons and brand images keep their exact quality, shapes and letterforms.
+- Agents and skills follow Anthropic's structure. Every agent ships `agent.py` and `requirements.txt`, and holds only what it needs to run.
